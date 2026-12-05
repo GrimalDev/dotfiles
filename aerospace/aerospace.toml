@@ -54,8 +54,8 @@ PATH = '/usr/local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
 inner.horizontal = 5
 inner.vertical = 5
 # BEGIN SKETCHYBAR DISPLAY GAPS
-outer.left = [{ monitor."^PA32QCV$" = 55 }, { monitor."^PA27JCV$" = 5 }, 5]
-outer.top = [{ monitor."^PA32QCV$" = 5 }, { monitor."^PA27JCV$" = 37 }, 5]
+outer.left = [{ monitor."^PA32QCV$" = 55 }, { monitor."^PA27JCV$" = 5 }, { monitor."^XENEON EDGE$" = 5 }, 5]
+outer.top = [{ monitor."^PA32QCV$" = 5 }, { monitor."^PA27JCV$" = 37 }, { monitor."^XENEON EDGE$" = 5 }, 5]
 # END SKETCHYBAR DISPLAY GAPS
 outer.bottom = 5
 outer.right = 5
@@ -274,4 +274,15 @@ run = ["layout floating"]
 # -------------- MONITOR RULES -------------
 
 [workspace-to-monitor-force-assignment]
-10 = 'secondary'
+1 = '^PA32QCV$'
+2 = '^PA32QCV$'
+3 = '^PA32QCV$'
+4 = '^PA32QCV$'
+5 = '^PA32QCV$'
+6 = '^PA32QCV$'
+7 = '^PA27JCV$'
+8 = '^PA27JCV$'
+9 = '^PA32QCV$'
+10 = '^PA32QCV$'
+# Dashboard workspace; omitted from SketchyBar and the numbered shortcuts.
+11 = '^XENEON EDGE$'

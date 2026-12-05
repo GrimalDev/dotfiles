@@ -1,5 +1,9 @@
 local M = {}
 
+function M.is_enabled(display)
+  return display.name ~= "XENEON EDGE"
+end
+
 function M.is_portrait(display)
   local angle = (display.rotation or 0) % 180
   return math.abs(angle - 90) < 1
@@ -8,7 +12,7 @@ end
 function M.select(displays, portrait)
   local selected, indices = {}, {}
   for _, display in ipairs(displays) do
-    if M.is_portrait(display) == portrait then
+    if M.is_enabled(display) and M.is_portrait(display) == portrait then
       selected[#selected + 1] = display
       indices[#indices + 1] = tostring(display.index)
     end
@@ -52,6 +56,7 @@ function M.gaps(displays, side_height)
     local profile = M.is_portrait(display) and M.profile({ display }, side_height) or landscape_profile
     local left_gap = profile.position == "left" and side_height + 5 or 5
     local top_gap = profile.position == "top" and 5 + math.max(0, math.ceil(profile.height - display.reserved_top)) or 5
+    if not M.is_enabled(display) then left_gap, top_gap = 5, 5 end
     local key = '{ monitor.' .. monitor_pattern(display.name) .. ' = '
     left[#left + 1] = key .. left_gap .. ' }'
     top[#top + 1] = key .. top_gap .. ' }'

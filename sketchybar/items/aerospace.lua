@@ -6,11 +6,16 @@ local busy = false
 local function refresh()
   if busy then return end
   busy = true
+  local config = os.getenv("CONFIG_DIR") or (os.getenv("HOME") .. "/.config/sketchybar")
+  sbar.exec("/bin/bash '" .. (config .. "/helpers/display-info.sh"):gsub("'", "'\\''") .. "'", function(screens, status)
+    if status ~= 0 or type(screens) ~= "table" then busy = false; return end
+    local indices = {}
+    for _, screen in ipairs(screens) do indices[screen.appkit_index] = screen.index end
   sbar.exec("aerospace list-monitors --format '%{monitor-id}|%{monitor-appkit-nsscreen-screens-id}'", function(output, code)
     if code ~= 0 or type(output) ~= "string" then busy = false; return end
     local displays = {}
     for monitor, display in output:gmatch("(%d+)|(%d+)") do
-      displays[tonumber(monitor)] = tonumber(display)
+      displays[tonumber(monitor)] = indices[tonumber(display)]
     end
     if next(displays) == nil then busy = false; return end
     sbar.exec("aerospace list-workspaces --all --format '%{workspace}%{monitor-id}' --json", function(workspaces, status)
@@ -78,6 +83,7 @@ local function refresh()
         if #names > 0 then sbar.exec("sketchybar --reorder " .. table.concat(names, " ")) end
       end)
     end)
+  end)
   end)
 end
 
