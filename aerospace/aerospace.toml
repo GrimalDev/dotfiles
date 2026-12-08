@@ -5,8 +5,8 @@ start-at-login = true
 
 # Start applications after AeroSpace startup
 after-startup-command = [
+    'exec-and-forget /bin/bash "$HOME/.config/aerospace/scripts/workspace-monitor-service.sh" install',
     "exec-and-forget /opt/homebrew/bin/borders style=round hdpi=1 width=3.0 active_color=0xffa3be8c inactive_color=0xfe3b4252",
-    "exec-and-forget /opt/homebrew/bin/sketchybar",
     "exec-and-forget /opt/homebrew/bin/skhd",
 
     'exec-and-forget $HOME/.config/aerospace/scripts/start_app.sh "Notion"',
@@ -117,6 +117,7 @@ cmd-7 = 'workspace 7'
 cmd-8 = 'workspace 8'
 cmd-9 = 'workspace 9'
 cmd-0 = 'workspace 10'
+alt-cmd-m = 'workspace 11'
 
 # Monitor movement (corrected to use valid next/prev parameters)
 shift-cmd-s = 'focus-monitor prev'
@@ -274,6 +275,7 @@ run = ["layout floating"]
 # -------------- MONITOR RULES -------------
 
 [workspace-to-monitor-force-assignment]
+# BEGIN DYNAMIC WORKSPACE MONITORS
 1 = '^PA32QCV$'
 2 = '^PA32QCV$'
 3 = '^PA32QCV$'
@@ -286,3 +288,4 @@ run = ["layout floating"]
 10 = '^PA32QCV$'
 # Dashboard workspace; omitted from SketchyBar and the numbered shortcuts.
 11 = '^XENEON EDGE$'
+# END DYNAMIC WORKSPACE MONITORS

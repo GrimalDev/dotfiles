@@ -29,27 +29,28 @@ local refresh_pending = false
 local previous_profile
 local portrait = os.getenv("SKETCHYBAR_ROLE") == "portrait"
 
-local function sync_gaps(displays, profile)
-  sbar.exec("aerospace config --config-path", function(path, code)
-    if code ~= 0 or type(path) ~= "string" then return end
-    path = path:gsub("%s+$", "")
+local gap_helper = "lua " .. quote(config_dir .. "/helpers/apply-display-gaps.lua")
+local aerospace_config -- Path of the loaded AeroSpace config, looked up once.
+
+-- Only the comparison runs here. The locked rewrite runs in its own process,
+-- because os.execute must stay out of this one (see init.lua).
+local function sync_gaps(displays)
+  local gaps = layout.gaps(displays, settings.bar.height)
+  local function apply(path)
     local file = io.open(path, "r")
-    if not file then return end
-    local original = file:read("*a")
+    if not file then aerospace_config = nil; return end -- Moved; look it up again.
+    local original = file:read("a")
     file:close()
-    local updated = layout.replace_gaps(original, layout.gaps(displays, settings.bar.height))
+    local updated = layout.replace_gaps(original, gaps)
     if not updated or updated == original then return end
-    -- Stage in the same directory for an atomic replacement.
-    local temporary = path .. ".sketchybar.tmp"
-    file = io.open(temporary, "w")
-    if not file then return end
-    local written = file:write(updated)
-    local closed = file:close()
-    if written and closed and os.rename(temporary, path) then
-      sbar.exec("aerospace reload-config --no-gui")
-    else
-      os.remove(temporary)
-    end
+    sbar.exec(gap_helper .. " " .. quote(path) .. " " .. quote(gaps))
+  end
+  if aerospace_config then return apply(aerospace_config) end
+  sbar.exec("aerospace config --config-path", function(path, code)
+    -- AeroSpace may still be starting; the next tick retries.
+    if code ~= 0 or type(path) ~= "string" then return end
+    aerospace_config = path:gsub("%s+$", "")
+    apply(aerospace_config)
   end)
 end
 
@@ -85,7 +86,7 @@ refresh = function()
     end
     orientation.set(profile.position == "top" or profile.position == "bottom", selected)
     if not portrait then
-      sync_gaps(displays, profile)
+      sync_gaps(displays)
       local rotated = layout.select(displays, true)
       sbar.exec("/bin/bash " .. quote(config_dir .. "/helpers/portrait-bar.sh") .. (#rotated > 0 and " start" or " stop"))
     end

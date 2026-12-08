@@ -762,7 +762,8 @@ start_services() {
   if command -v skhd >/dev/null 2>&1; then
     run skhd --start-service || warn "could not start skhd; check Accessibility permission"
   fi
-  for svc in sketchybar borders; do
+  # Borders is launched by AeroSpace with its configured appearance.
+  for svc in sketchybar; do
     if "$BREW_BIN" list --formula "$svc" >/dev/null 2>&1; then
       run "$BREW_BIN" services start "$svc" || warn "could not start $svc"
     fi
