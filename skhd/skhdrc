@@ -53,7 +53,7 @@ alt - k [
 # text manipulation controls
 ctrl - w [
   "kitty" ~
-  * : skhd -k 'ctrl + alt - backspace'
+  * : skhd -k 'alt - backspace'
 ]
 alt - left : skhd -k 'cmd - left'
 alt - right : skhd -k 'cmd - right'

@@ -7,7 +7,6 @@ start-at-login = true
 after-startup-command = [
     'exec-and-forget /bin/bash "$HOME/.config/aerospace/scripts/workspace-monitor-service.sh" install',
     "exec-and-forget /opt/homebrew/bin/borders style=round hdpi=1 width=3.0 active_color=0xffa3be8c inactive_color=0xfe3b4252",
-    "exec-and-forget /opt/homebrew/bin/skhd",
 
     'exec-and-forget $HOME/.config/aerospace/scripts/start_app.sh "Notion"',
     'exec-and-forget $HOME/.config/aerospace/scripts/start_app.sh "Vivaldi"',
