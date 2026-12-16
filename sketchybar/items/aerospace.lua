@@ -37,6 +37,7 @@ local function refresh()
             local entry = spaces[name]
             if not entry then
               local item = sbar.add("item", "space." .. name, {
+                click_script = "/opt/homebrew/bin/aerospace workspace '" .. name:gsub("'", "'\\''") .. "'",
                 icon = { drawing = false },
                 label = {
                   drawing = true, string = label,
@@ -50,9 +51,6 @@ local function refresh()
                 icon = { drawing = false }, label = { drawing = false },
                 background = { drawing = false }, width = settings.aerospace_padding,
               })
-              item:subscribe("mouse.clicked", function()
-                sbar.exec("aerospace workspace '" .. name:gsub("'", "'\\''") .. "'")
-              end)
               entry = { item = item, padding = padding }
               spaces[name] = entry
             end
